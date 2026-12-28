@@ -4,16 +4,20 @@
     "descriptor": "Café & Coffee Roaster",
     "notice": "Specialty coffee · Route 304 · Prachinburi",
     "address": "78 Moo 4, Krok Sombun, Si Maha Phot, Prachinburi 25140, Thailand",
+    "street": "78 Moo 4, Krok Sombun",
+    "district": "Si Maha Phot",
+    "province": "Prachinburi",
+    "postcode": "25140",
     "location_note": "Inside the Khlong Rang Shell station on Route 304",
     "opening_days": "Open daily",
     "payment": "Cash, PromptPay and QR payments",
-    "seo_title": "The Brewtanist | Café and roastery in Prachinburi",
-    "seo_description": "Visit The Brewtanist at the Khlong Rang Shell station on Route 304 in Si Maha Phot. We roast the beans for our espresso and pour-over coffee and bake our own scones, croissants and cakes."
+    "seo_title": "Café in Prachinburi & Coffee Roaster on Route 304 | The Brewtanist",
+    "seo_description": "Café and coffee roaster at the Khlong Rang Shell station on Route 304 in Si Maha Phot, Prachinburi. Stop for coffee and home baking, take home freshly roasted beans, or ask us to roast for your café or brand."
   },
   "home": {
     "hero_eyebrow": "Brew. Grow. Explore.",
     "hero_title": "We roast coffee\nin Si Maha Phot",
-    "hero_text": "You’ll find our café at the Khlong Rang Shell station on Route 304 in Prachinburi. Stop for a coffee at the bar or take a bag of beans home.",
+    "hero_text": "You’ll find our café at the Khlong Rang Shell station on Route 304 in Prachinburi. Stop for a coffee at the bar or take home a bag of freshly roasted beans.",
     "hero_alt": "The two-storey Brewtanist café, with a wooden balcony above and the coffee bar visible through the ground-floor windows",
     "hero_caption": "",
     "hero_button": "Shop coffee",
@@ -90,6 +94,7 @@
   "roastery": {
     "title": "Inside our roastery",
     "description": "We roast our house blends and single-origin coffee for the café and for you to brew at home. After roasting, we taste each coffee and adjust how we brew it.",
+    "roaster_text": "We use an electric Rubasse roaster that heats with near-infrared radiation (NIR). The heat reaches the inside of the bean evenly and helps us repeat the same roast profile accurately. We also roast coffee for other cafés and brands.",
     "alt": "",
     "caption": "",
     "steps": [

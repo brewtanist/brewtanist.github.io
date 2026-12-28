@@ -44,11 +44,17 @@ def verify_languages(build, root, parse):
                 assert len(cafes) == 1, f"Expected one café business schema on {route}"
                 profile = cafes[0]
                 hours = profile['openingHoursSpecification'][0]
-                assert (hours["opens"],hours["closes"],profile["telephone"],profile["hasMap"]) == tuple(native["settings"][k] for k in ("opens","closes","phone","maps")), route
+                assert (hours["opens"],hours["closes"],profile["telephone"],profile["hasMap"]) == (native["settings"]["opens"], native["settings"]["closes"], native["settings"]["phone_link"].removeprefix("tel:"), native["settings"]["maps"]), route
+                assert text["roastery"]["roaster_text"] in main.text(), f"Missing roaster paragraph on {route}"
             if section != "/shop/":
                 continue
             cards = main.select(attribute="data-shop-card")
             translations = {i["id"]: i for i in text["marketplace"]["items"]}
+            lists = [s for s in (json.loads(el.text()) for el in page.select(tag="script") if el.attrs.get("type") == "application/ld+json") if s.get("@type") == "ItemList"]
+            assert len(lists) == 1 and lists[0]["numberOfItems"] == len(visible), f"Expected one product list on {route}"
+            listed = {e["item"]["@id"].split("#shop-")[1]: e["item"] for e in lists[0]["itemListElement"]}
+            assert {k: (v["name"], v["description"]) for k, v in listed.items()} == {k: (translations[k]["name"], translations[k]["description"]) for k in visible}, f"Product list differs from cards on {route}"
+            assert not any("offers" in v for v in listed.values()), f"Unconfirmed price or stock asserted on {route}"
             assert {c.attrs["id"] for c in cards} == {"shop-"+i for i in visible}, route
             for card in cards:
                 key = card.attrs["id"].removeprefix("shop-")

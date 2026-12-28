@@ -4,16 +4,20 @@
     "descriptor": "咖啡馆与烘焙工坊",
     "notice": "精品咖啡 · 304 号公路 · 巴真府",
     "address": "78 Moo 4, Krok Sombun, Si Maha Phot, Prachinburi 25140, Thailand",
+    "street": "78 Moo 4, Krok Sombun",
+    "district": "Si Maha Phot",
+    "province": "Prachinburi",
+    "postcode": "25140",
     "location_note": "304 号公路旁，Khlong Rang 壳牌加油站内",
     "opening_days": "每日营业",
     "payment": "现金、PromptPay、扫码支付",
-    "seo_title": "The Brewtanist｜巴真府 304 号公路上的咖啡馆与烘焙工坊",
-    "seo_description": "小店在泰国巴真府 Si Maha Phot 的 304 号公路旁，就在 Khlong Rang 壳牌加油站里。来喝杯意式浓缩、手冲咖啡或抹茶，配一份自制点心，也可以带袋咖啡豆回家。"
+    "seo_title": "巴真府咖啡馆与咖啡烘焙，304 号公路｜The Brewtanist",
+    "seo_description": "巴真府 Si Maha Phot 的咖啡馆与烘焙工坊，在 304 号公路旁的 Khlong Rang 壳牌加油站里。来喝咖啡或抹茶，配一份自制点心，也可以带袋新鲜烘焙的咖啡豆回家。我们也为咖啡馆和品牌代烘咖啡豆。"
   },
   "home": {
     "hero_eyebrow": "冲煮，栽种，探索。",
     "hero_title": "Si Maha Phot 的\n自家烘焙咖啡",
-    "hero_text": "小店在巴真府 304 号公路旁的 Khlong Rang 壳牌加油站里。路过时，来吧台喝杯咖啡，也可以挑一袋喜欢的豆子带回家冲。",
+    "hero_text": "小店在巴真府 304 号公路旁的 Khlong Rang 壳牌加油站里。路过时，来吧台喝杯咖啡，也可以挑一袋新鲜烘焙的豆子带回家冲。",
     "hero_alt": "Brewtanist 的两层店面，二楼是木质阳台，透过一楼的玻璃窗可以看到咖啡吧台",
     "hero_caption": "",
     "hero_button": "选购咖啡",
@@ -90,6 +94,7 @@
   "roastery": {
     "title": "我们的烘焙工坊",
     "description": "吧台用的招牌拼配和单一产地咖啡豆，都是我们自己烘的，也可以买回家冲。每款豆子烘好后，我们都会试喝，再调整冲煮配方。",
+    "roaster_text": "我们用的是 Rubasse 电热烘豆机，以近红外线（NIR）加热。热量能均匀到达豆子内部，也方便我们准确重复同一条烘焙曲线。我们也为其他咖啡馆和品牌代烘咖啡豆。",
     "alt": "",
     "caption": "",
     "steps": [
