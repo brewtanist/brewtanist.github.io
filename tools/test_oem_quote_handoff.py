@@ -65,6 +65,15 @@ def inspect(build: Path) -> list[str]:
                             )
 
                         customer.route("**/api/requests", mock_intake)
+                        # Never reach the shop's real system from a test.
+                        copies: list[str] = []
+
+                        def mock_copy(route):
+                            if route.request.method == "POST":
+                                copies.append(json.loads(route.request.post_data)["reference"])
+                            route.fulfill(status=204, headers=cors)
+
+                        customer.route("https://brewtanist.bcsm1989.com/api/oem/in", mock_copy)
                         customer.goto(origin + form_path, wait_until="domcontentloaded")
                         customer.locator('input[name="productType"][value="both"]').check()
                         customer.locator('[name="beanQuantity"]').fill("2.5")
@@ -123,6 +132,7 @@ def inspect(build: Path) -> list[str]:
                         desk.locator("#new-revision").click()
                         expect(desk.locator("#history li")).to_have_count(1)
                         expect(desk.locator('input[name="revision"]')).to_have_value("2")
+                        assert copies == [reference], copies
                         assert not errors, errors
                         desk.close()
                         customer.close()

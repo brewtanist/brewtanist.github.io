@@ -34,6 +34,18 @@ def inspect(build: Path) -> list[str]:
         "Access-Control-Allow-Headers": "content-type",
     }
 
+    def mock_copy(page):
+        # The shop's own system is mocked: a test must never reach the real one.
+        copies = []
+
+        def receive(route):
+            if route.request.method == "POST":
+                copies.append(json.loads(route.request.post_data)["reference"])
+            route.fulfill(status=204, headers=cors)
+
+        page.route("https://brewtanist.bcsm1989.com/api/oem/in", receive)
+        return copies
+
     def fill_form(page):
         page.locator('[name="beanQuantity"]').fill("3.5")
         page.locator('[name="name"]').fill("QA Example")
@@ -63,6 +75,7 @@ def inspect(build: Path) -> list[str]:
                                       body='{"ok":false,"error":"duplicate_reference"}')
 
                     page.route("**/api/requests", conflict)
+                    copies = mock_copy(page)
                     page.goto(origin + path, wait_until="domcontentloaded")
                     reference = fill_form(page)
                     page.locator("#oem-submit").click()
@@ -82,6 +95,7 @@ def inspect(build: Path) -> list[str]:
                     expect(page.locator("#oem-ref")).to_have_text(reference)
                     expect(page.locator("#oem-submit")).to_be_hidden()
                     assert len(requests) == 1, "Unexpected duplicate network submission"
+                    assert not copies, "A refused request must not be copied"
                     assert not errors, errors
                     page.close()
                     checks.append(engine + " " + lang + ": 409 preserves reference, no blind resubmission")
@@ -102,6 +116,7 @@ def inspect(build: Path) -> list[str]:
                                   body=json.dumps({"ok": True, "reference": body["reference"]}))
 
                 page.route("**/api/requests", rate_limit_then_success)
+                copies = mock_copy(page)
                 page.goto(origin + "/oem/", wait_until="domcontentloaded")
                 reference = fill_form(page)
                 page.locator("#oem-submit").click()
@@ -112,6 +127,11 @@ def inspect(build: Path) -> list[str]:
                 page.locator("#oem-submit").click()
                 expect(page.locator("#oem-next")).to_have_text(text["success"])
                 assert attempts == [reference, reference], attempts
+                for _ in range(20):
+                    if copies:
+                        break
+                    page.wait_for_timeout(100)
+                assert copies == [reference], copies
                 expect(page.locator("#oem-submit")).to_be_hidden()
                 page.close()
                 checks.append(engine + ": rate limit retry keeps original reference and confirms one receipt")
@@ -134,6 +154,7 @@ def inspect(build: Path) -> list[str]:
                                       content_type="application/json", body=body)
 
                     page.route("**/api/requests", ambiguous_receipt)
+                    copies = mock_copy(page)
                     page.goto(origin + "/oem/", wait_until="domcontentloaded")
                     reference = fill_form(page)
                     page.locator("#oem-submit").click()
@@ -146,6 +167,7 @@ def inspect(build: Path) -> list[str]:
                     page.locator("#oem-form button[type=submit]").click()
                     expect(page.locator("#oem-submit")).to_be_hidden()
                     assert len(payloads) == 1 and payloads[0]["reference"] == reference
+                    assert not copies, "An unverified receipt must not be copied"
                     assert not errors, errors
                     page.close()
                     checks.append(engine + ": " + scenario + " keeps reference and blocks blind resubmission")

@@ -2,7 +2,7 @@
 
 ## Scope and checks (26 November 2026)
 
-The public storefront is **https://brewtanist.github.io/** on GitHub Pages/Jekyll. The configured OEM intake is a separate Sites Worker at **https://brewtanist-oem-requests.pumplcrs.chatgpt.site**. Public quote-desk pages are local tools; only the backend can authorize access to stored customer requests.
+The public storefront is **https://brewtanist.github.io/** on GitHub Pages/Jekyll. The configured OEM intake is a separate Sites Worker at **https://brewtanist-oem-requests.pumplcrs.chatgpt.site**. After that service confirms a request, the form sends one copy to the shop's own system at **https://brewtanist.bcsm1989.com/api/oem/in** (write-only, exact storefront Origin, field and size checks, hourly limit). Public quote-desk pages are local tools; only the backend can authorize access to stored customer requests.
 
 Confirmed before this change: HTTPS redirect and HSTS on the storefront; an early restrictive meta CSP; consent-gated analytics; anonymous API collection access denied; staff inbox returns 401 without identity; a foreign Origin gets 403. The backend code has an owner allowlist, server-side schema/type/length checks, a 16 KiB streaming body limit, same-origin checks on deletion, private no-store responses, exact-origin/window checks for the quotation handoff, and keyed hourly rate counters with idempotent retry handling. Backend input, authorization, rate and replay tests use synthetic local data only.
 

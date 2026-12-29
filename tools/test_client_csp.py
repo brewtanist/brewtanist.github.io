@@ -67,6 +67,7 @@ def static_check(build: Path):
             expected_connect = ["'self'"]
             if route == "/oem/":
                 expected_connect.append(BACKEND)
+                expected_connect.append("https://brewtanist.bcsm1989.com")
             require(policy.get("connect-src") == expected_connect,
                     path + ": unexpected outbound XHR destinations " + repr(policy.get("connect-src")))
             require("unsafe-eval" not in source.lower(), path + ": unexpected eval directive")
@@ -164,6 +165,13 @@ def browser_check(build: Path):
                     route.fulfill(status=200, headers=cors, content_type="application/json",
                                   body='{"ok":true,"reference":"' + posts[-1] + '"}')
                 customer.route("**/api/requests", fake_oem)
+                # The shop's own system gets one copy, only after the receipt.
+                copies = []
+                def fake_copy(route):
+                    if route.request.method == "POST":
+                        copies.append((len(posts), json.loads(route.request.post_data)["reference"]))
+                    route.fulfill(status=204, headers=cors)
+                customer.route("https://brewtanist.bcsm1989.com/api/oem/in", fake_copy)
                 customer.goto(origin + "/oem/", wait_until="load")
                 customer.locator('[name="beanQuantity"]').fill("2.5")
                 customer.locator('[name="name"]').fill("QA No External Requests")
@@ -173,6 +181,11 @@ def browser_check(build: Path):
                 expect(customer.locator("#oem-submit")).to_be_hidden()
                 require(len(posts) == 1 and posts[0].startswith("RFQ-"),
                         "Legitimate OEM request was blocked by CSP")
+                for _ in range(20):
+                    if copies:
+                        break
+                    customer.wait_for_timeout(100)
+                require(copies == [(1, posts[0])], "Expected one copy with the same reference: " + repr(copies))
                 require(not external, "Unexpected external request escaped mock transport")
                 customer.close()
                 result.append(engine + ": OEM confirmed receipt using mocked endpoint only")

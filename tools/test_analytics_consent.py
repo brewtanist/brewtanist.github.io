@@ -104,6 +104,9 @@ def run(build: Path, enabled: bool):
                 route.fulfill(status=200, headers=headers, content_type="application/json",
                               body=json.dumps({"ok": True, "reference": body["reference"]}))
             page.route("**/api/requests", fake_oem)
+            page.route("https://brewtanist.bcsm1989.com/api/oem/in", lambda route: route.fulfill(status=204, headers={
+                "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS",
+                "Access-Control-Allow-Headers": "content-type"}))
             page.goto(origin + "/oem/", wait_until="load")
             page.locator('[name="beanQuantity"]').fill("2.5")
             page.locator('[name="name"]').fill("QA Test")

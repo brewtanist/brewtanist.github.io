@@ -246,6 +246,12 @@
         // Do not invite an automatic retry when its receipt is invalid.
         throw Object.assign(new Error("Receipt could not be verified"), {displayKey: "receipt_unverified"});
       }
+      // Second copy for the shop's own system. The customer already has a receipt,
+      // so a failure here must never change what they see.
+      if (root.dataset.copy) fetch(root.dataset.copy, {
+        method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(request),
+        credentials: "omit", referrerPolicy: "no-referrer", keepalive: true
+      }).catch(() => {});
       confirmed = true; deliveryMessage = ""; send.hidden = true; edit.hidden = true; configureEmail();
       window.BrewtanistAnalytics?.track("generate_lead", {lead_source: "oem_form"});
       title.textContent = copy.sent_title; title.focus();
